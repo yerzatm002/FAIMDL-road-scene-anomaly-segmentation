@@ -1,0 +1,41 @@
+{
+  "project": "FAIMDL Image Segmentation and Anomaly Segmentation Project",
+  "execution_mode": "full_run",
+  "device": "cuda",
+  "seed": 42,
+  "steps": {
+    "RUN_STEP4": true,
+    "RUN_STEP5": true,
+    "RUN_STEP5_CLASS_HEAD": true,
+    "RUN_STEP5_CLASS_MASK_HEAD": true,
+    "RUN_STEP5_LORA": true,
+    "RUN_STEP7": true,
+    "RUN_STEP8": true,
+    "RUN_TEMPERATURE_SCALING": true
+  },
+  "evaluation": {
+    "MAX_PIXELS_PER_IMAGE": 50000,
+    "anomaly_mask_rule": "anomaly = mask > 0 and mask != 255",
+    "valid_pixel_rule": "valid pixels = mask != 255"
+  },
+  "lora": {
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0.05,
+    "last_n_blocks": 2,
+    "epochs": 3
+  },
+  "temperature_scaling": {
+    "model": "EoMT-FineTuned-LoRA",
+    "method": "MSP",
+    "temperatures": [0.5, 0.75, 1.0, 1.1, 1.5, 2.0]
+  },
+  "external_references": {
+    "course_project_anomaly_drive_folder": "https://drive.google.com/drive/folders/15kxc_8s6kdL4lqRobjgTGjhR-uwD1NDk?usp=sharing",
+    "project_results_drive_folder": "https://drive.google.com/drive/folders/1gsPvnbIWZ7HiYrIGU41SyMqgg69jy2SP?usp=sharing"
+  },
+  "expected_colab_paths": {
+    "course_project_anomaly": "/content/drive/MyDrive/CourseProjectAnomaly",
+    "project_results": "/content/drive/MyDrive/Project_Results"
+  }
+}

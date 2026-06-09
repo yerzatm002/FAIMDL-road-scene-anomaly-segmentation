@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.ipynb_checkpoints/
+
+# Environments
+.env
+.venv/
+venv/
+conda-env/
+*.egg-info/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Large datasets
+data/
+datasets/
+Cityscapes/
+cityscapes/
+leftImg8bit/
+gtFine/
+Validation_Dataset/
+anomaly_step8/
+*.zip
+*.tar
+*.tar.gz
+*.rar
+
+# Model checkpoints and weights
+*.pth
+*.pt
+*.bin
+*.ckpt
+*.safetensors
+
+# Temporary Colab files
+/content/
+drive/
+wandb/
+runs/
+logs/
+tmp/
+temp/
+
+# Large raw outputs
+outputs/
+cache/
+*.npy
+*.npz
+
+# Keep final lightweight results
+!results/
+!results/**/*.csv
+!results/**/*.xlsx
+!results/**/*.json
+!results/**/*.png

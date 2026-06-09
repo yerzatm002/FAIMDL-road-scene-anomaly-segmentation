@@ -1,0 +1,204 @@
+{
+  "project": {
+    "title": "FAIMDL Image Segmentation and Anomaly Segmentation Project",
+    "course": "Fundamentals of Artificial Intelligence, Machine and Deep Learning",
+    "pipeline_steps": [
+      "Step 4",
+      "Step 5",
+      "Step 7",
+      "Step 8"
+    ],
+    "description": "Unified project pipeline for EoMT semantic segmentation comparison, COCO-to-Cityscapes fine-tuning, ERFNet pixel-based anomaly baselines, EoMT mask-based anomaly baselines, LoRA fine-tuning, and MSP temperature scaling."
+  },
+  "runtime": {
+    "python_version": "3.12.13 (main, Mar  4 2026, 09:23:07) [GCC 11.4.0]",
+    "torch_version": "2.11.0+cu128",
+    "device": "cuda",
+    "seed": 42
+  },
+  "execution_flags": {
+    "FORCE_RECOMPUTE": true,
+    "RUN_STEP4": true,
+    "RUN_STEP5": true,
+    "RUN_STEP5_CLASS_HEAD": true,
+    "RUN_STEP5_CLASS_MASK_HEAD": true,
+    "RUN_STEP5_LORA": true,
+    "RUN_STEP7": true,
+    "RUN_STEP8": true,
+    "RUN_TEMPERATURE_SCALING": true
+  },
+  "paths": {
+    "drive_root": "/content/drive/MyDrive/CourseProjectAnomaly",
+    "project_results": "/content/drive/MyDrive/Project_Results",
+    "master_out_dir": "/content/drive/MyDrive/Project_Results/final_master_steps4_5_7_8",
+    "cityscapes_checkpoint": "/content/drive/MyDrive/CourseProjectAnomaly/eomt_cityscapes.bin",
+    "coco_checkpoint": "/content/drive/MyDrive/CourseProjectAnomaly/eomt_coco.bin",
+    "class_mask_finetuned_checkpoint": "/content/drive/MyDrive/Project_Results/step5_finetune_coco_eomt/checkpoints/step5_class_head_mask_head_epoch_1.pth",
+    "lora_checkpoint": "/content/drive/MyDrive/Project_Results/step5_finetune_coco_eomt/checkpoints/step5_lora_epoch_3_SAFE.pth",
+    "excel_workbook": "/content/drive/MyDrive/Project_Results/final_master_steps4_5_7_8/FAIMDL_final_steps4_5_7_8_results.xlsx",
+    "final_csv_tables": {
+      "final_step4_miou": "/content/drive/MyDrive/Project_Results/final_master_steps4_5_7_8/tables/final_step4_miou.csv",
+      "final_step5_finetuning": "/content/drive/MyDrive/Project_Results/final_master_steps4_5_7_8/tables/final_step5_finetuning.csv",
+      "final_step7_erfnet": "/content/drive/MyDrive/Project_Results/final_master_steps4_5_7_8/tables/final_step7_erfnet.csv",
+      "final_step8_eomt": "/content/drive/MyDrive/Project_Results/final_master_steps4_5_7_8/tables/final_step8_eomt.csv",
+      "final_temperature_scaling_wide": "/content/drive/MyDrive/Project_Results/final_master_steps4_5_7_8/tables/final_temperature_scaling_wide.csv",
+      "final_anomaly_comparison": "/content/drive/MyDrive/Project_Results/final_master_steps4_5_7_8/tables/final_anomaly_comparison.csv"
+    },
+    "final_figures": {
+      "step5_finetuning_miou": "/content/drive/MyDrive/Project_Results/final_master_steps4_5_7_8/figures/step5_finetuning_miou.png",
+      "step7_vs_step8_auprc": "/content/drive/MyDrive/Project_Results/final_master_steps4_5_7_8/figures/step7_vs_step8_auprc.png",
+      "step8_temperature_scaling": "/content/drive/MyDrive/Project_Results/final_master_steps4_5_7_8/figures/step8_temperature_scaling.png"
+    }
+  },
+  "path_existence": {
+    "cityscapes_checkpoint_exists": true,
+    "coco_checkpoint_exists": true,
+    "class_mask_finetuned_checkpoint_exists": true,
+    "lora_checkpoint_exists": true,
+    "excel_workbook_exists": true,
+    "final_csv_tables_exist": {
+      "final_step4_miou": true,
+      "final_step5_finetuning": true,
+      "final_step7_erfnet": true,
+      "final_step8_eomt": true,
+      "final_temperature_scaling_wide": true,
+      "final_anomaly_comparison": true
+    },
+    "final_figures_exist": {
+      "step5_finetuning_miou": true,
+      "step7_vs_step8_auprc": true,
+      "step8_temperature_scaling": true
+    }
+  },
+  "datasets": {
+    "cityscapes": {
+      "train_split": "Cityscapes train, official split",
+      "val_split": "Cityscapes val, official split",
+      "train_pairs": 2352,
+      "val_pairs": 500
+    },
+    "anomaly_validation_datasets": [
+      "FS_LostFound_full",
+      "RoadAnomaly",
+      "RoadAnomaly21",
+      "RoadObsticle21",
+      "fs_static"
+    ],
+    "anomaly_pairs_total": 230
+  },
+  "models": {
+    "EoMT-Cityscapes": {
+      "source": "professor-provided checkpoint",
+      "checkpoint": "/content/drive/MyDrive/CourseProjectAnomaly/eomt_cityscapes.bin",
+      "num_classes": 19,
+      "input_size": 1024,
+      "mIoU_percent": 81.679833
+    },
+    "EoMT-COCO": {
+      "source": "professor-provided checkpoint",
+      "checkpoint": "/content/drive/MyDrive/CourseProjectAnomaly/eomt_coco.bin",
+      "num_classes": 133,
+      "input_size": 640,
+      "mIoU_percent": 49.087741
+    },
+    "EoMT-FineTuned-ClassMask": {
+      "source": "Step 5 class_head + mask_head fine-tuning",
+      "checkpoint": "/content/drive/MyDrive/Project_Results/step5_finetune_coco_eomt/checkpoints/step5_class_head_mask_head_epoch_1.pth",
+      "num_classes": 19,
+      "input_size": 640,
+      "mIoU_percent": 66.140514
+    },
+    "EoMT-FineTuned-LoRA": {
+      "source": "Step 5C LoRA fine-tuning",
+      "checkpoint": "/content/drive/MyDrive/Project_Results/step5_finetune_coco_eomt/checkpoints/step5_lora_epoch_3_SAFE.pth",
+      "num_classes": 19,
+      "input_size": 640,
+      "mIoU_percent": 67.83049360749655,
+      "lora": {
+        "rank": 8,
+        "alpha": 16,
+        "dropout": 0.05,
+        "last_n_blocks": 2,
+        "epochs": 3,
+        "best_checkpoint_info": {
+          "best_checkpoint": "/content/drive/MyDrive/Project_Results/step5_finetune_coco_eomt/checkpoints/step5_lora_epoch_3_SAFE.pth",
+          "best_full_miou_percent": 67.83049360749655,
+          "epochs": 3
+        }
+      }
+    },
+    "ERFNet": {
+      "source": "pretrained ERFNet from project repository",
+      "used_in": "Step 7 pixel-based anomaly baselines"
+    }
+  },
+  "methods": {
+    "step4": [
+      "EoMT-Cityscapes semantic segmentation on Cityscapes val",
+      "EoMT-COCO panoptic checkpoint mapped/evaluated for comparison"
+    ],
+    "step5": [
+      "class_head only fine-tuning",
+      "class_head + mask_head fine-tuning",
+      "LoRA low-resource fine-tuning"
+    ],
+    "step7": [
+      "ERFNet + MSP",
+      "ERFNet + MaxLogit",
+      "ERFNet + MaxEntropy"
+    ],
+    "step8": [
+      "EoMT + MSP",
+      "EoMT + MaxLogit",
+      "EoMT + MaxEntropy",
+      "EoMT + RbA",
+      "EoMT + MSP temperature scaling"
+    ]
+  },
+  "metrics": {
+    "semantic_segmentation": [
+      "mIoU",
+      "class-wise IoU"
+    ],
+    "anomaly_segmentation": [
+      "AuPRC",
+      "FPR95"
+    ],
+    "interpretation": {
+      "mIoU": "higher is better",
+      "AuPRC": "higher is better",
+      "FPR95": "lower is better"
+    }
+  },
+  "mask_interpretation": {
+    "anomaly_rule": "anomaly = mask > 0 and mask != 255",
+    "valid_pixel_rule": "valid pixels = mask != 255",
+    "ignore_value": 255
+  },
+  "memory_and_reproducibility": {
+    "max_pixels_per_image": 50000,
+    "subsampling_reason": "Valid-pixel subsampling was used in Step 7 and Step 8 to avoid Colab RAM crashes during anomaly evaluation on high-resolution images.",
+    "resume_enabled": true,
+    "partial_csv_checkpointing": "Step 7, Step 8, and temperature scaling save partial CSV files after each dataset/method evaluation."
+  },
+  "temperature_scaling": {
+    "model": "EoMT-FineTuned-LoRA",
+    "method": "MSP",
+    "temperatures": [
+      0.5,
+      0.75,
+      1.0,
+      1.1,
+      1.5,
+      2.0
+    ],
+    "result_table": "/content/drive/MyDrive/Project_Results/step8_eomt_mask_based_baselines/tables/step8_EoMT-FineTuned_msp_temperature_scaling_long.csv",
+    "wide_table": "/content/drive/MyDrive/Project_Results/final_master_steps4_5_7_8/tables/final_temperature_scaling_wide.csv"
+  },
+  "final_outputs": {
+    "excel_workbook": "/content/drive/MyDrive/Project_Results/final_master_steps4_5_7_8/FAIMDL_final_steps4_5_7_8_results.xlsx",
+    "final_comparison_csv": "/content/drive/MyDrive/Project_Results/final_master_steps4_5_7_8/tables/final_anomaly_comparison.csv",
+    "figures_directory": "/content/drive/MyDrive/Project_Results/final_master_steps4_5_7_8/figures",
+    "metadata_json": "/content/drive/MyDrive/Project_Results/final_master_steps4_5_7_8/FAIMDL_final_metadata.json"
+  }
+}

@@ -1,0 +1,5 @@
+model,model_source,trained_on,original_task,evaluation_dataset,evaluation_space,mIoU,mIoU_percent
+EoMT-Cityscapes,professor_bin,Cityscapes,semantic segmentation,"Official Cityscapes val, n=500",full 19 Cityscapes classes,0.8046680515554374,80.46680515554374
+EoMT-COCO,professor_bin,COCO,panoptic segmentation,"Official Cityscapes val, n=500",mapped full 19 Cityscapes classes,0.4535266868372657,45.35266868372657
+EoMT-Cityscapes,professor_bin,Cityscapes,semantic segmentation,"Official Cityscapes val, n=500",common mapped classes,0.8180174224947248,81.80174224947248
+EoMT-COCO,professor_bin,COCO,panoptic segmentation,"Official Cityscapes val, n=500",common mapped classes,0.5068827676416499,50.68827676416498

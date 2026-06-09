@@ -1,0 +1,6 @@
+model,training_mode,full_miou_percent,common_miou_percent
+EoMT-COCO original,No fine-tuning,49.087741,54.86277
+EoMT-COCO fine-tuned,class_head only,56.928743603205646,62.26373013467691
+EoMT-COCO fine-tuned,class_head + mask_head,65.68349427148986,70.2993968600094
+EoMT-COCO fine-tuned,LoRA + heads (FINAL),67.83049360749655,71.3004250113541
+EoMT-Cityscapes professor,Provided Cityscapes checkpoint,81.679833,82.927725
